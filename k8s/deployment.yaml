@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: manoj-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: manoj-app
+  template:
+    metadata:
+      labels:
+        app: manoj-app
+    spec:
+      containers:
+      - name: manoj-container
+        image: nginx:latest
+        ports:
+        - containerPort: 80
